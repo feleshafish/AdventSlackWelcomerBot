@@ -15,6 +15,19 @@ const app = new App({
         }
     })
 
+    app.message(/^(fish|:fish:|:fish_cake:|:tropical_fish:).*/, async ({ context, say }) => {
+
+        await say (`fish? :drool: WHERE`)
+
+    })
+
+    app.command('/sealadvice', async ({ command, ack, say }) => {
+        
+        await ack();
+
+        await say(`arr ar arrr arr! :seal::goog:`);
+    })
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
