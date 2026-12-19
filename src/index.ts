@@ -22,11 +22,9 @@ const app = new App({
 
     })
 
-    app.command('/sealadvice', async ({ command, ack, say }) => {
-        
-        await ack();
+    app.message(/^(May I have some advice?).*/, async ({ context, say }) => {
 
-        await say(`arr ar arrr arr! :seal::goog:`); 
+        await say (`ar ar ar`)
     })
 
     await app.start(process.env.PORT || 3000);
